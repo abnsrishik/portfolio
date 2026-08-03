@@ -1,0 +1,845 @@
+[
+  {
+    "id": 1307699265,
+    "title": "LinkedIn Autopost",
+    "description": "Telegram-controlled LinkedIn autoposter \u2014 researches AI topics via Groq, drafts posts, waits for human approval, then publishes to LinkedIn.",
+    "problemStatement": "Maintaining a consistent, research-backed LinkedIn presence requires daily effort: finding current AI topics, writing quality posts, and posting at the right time. Doing this manually is unsustainable.",
+    "solution": "A Telegram bot acts as the approval interface. An n8n workflow triggers a Groq-powered research + draft pipeline; the draft lands in Telegram for review. Approved posts publish to LinkedIn via API. Rejected drafts are discarded \u2014 nothing goes live without human sign-off.",
+    "techStack": [
+      "Python",
+      "n8n",
+      "Groq",
+      "Telegram Bot API",
+      "LinkedIn API",
+      "FastAPI"
+    ],
+    "keyFeatures": [
+      "Human-in-the-loop approval via Telegram before any post goes live",
+      "Groq (Llama) researches current AI trends and drafts platform-optimised posts",
+      "n8n orchestrates the full pipeline \u2014 no manual steps between trigger and publish",
+      "FastAPI backend deployed on Render handles webhook events"
+    ],
+    "challenges": "Keeping the Telegram approval flow stateful across n8n webhook callbacks required careful session management. LinkedIn OAuth and API rate limits also needed graceful handling.",
+    "learnings": "Deep understanding of n8n workflow design, webhook-based stateful flows, and how to chain LLM calls with human checkpoints inside an automation pipeline.",
+    "futureImprovements": "Add post performance tracking, A/B test different hooks automatically, and support scheduled posting windows.",
+    "githubUrl": "https://github.com/abnsrishik/linkedin_autopost",
+    "liveDemoUrl": null,
+    "category": "Automation",
+    "featured": true,
+    "estimatedComplexity": "High",
+    "suggestedThumbnail": "abstract-gradient",
+    "suggestedArchitectureDiagram": "Telegram Trigger \u2192 n8n Webhook \u2192 Groq Draft \u2192 Telegram Approval \u2192 LinkedIn API",
+    "stars": 0,
+    "updatedAt": "2026-07-30T20:25:44Z"
+  },
+  {
+    "id": 1286983799,
+    "title": "Assigneval",
+    "description": "AI-powered assignment evaluator \u2014 professors upload student PDFs, the system extracts text via PyMuPDF and grades against a rubric using Groq/Llama, returning scores and structured feedback.",
+    "problemStatement": "University professors grade hundreds of student assignments manually \u2014 a slow, inconsistent process that delays feedback and doesn't scale.",
+    "solution": "Flask web app where professors define a grading rubric, upload student PDFs, and receive AI-generated per-criterion scores and feedback in seconds. PyMuPDF handles text extraction; Groq/Llama evaluates against the rubric with structured JSON output.",
+    "techStack": [
+      "Python",
+      "Flask",
+      "SQLite",
+      "Groq",
+      "PyMuPDF"
+    ],
+    "keyFeatures": [
+      "PDF upload and text extraction via PyMuPDF",
+      "Rubric-based AI grading using Groq (Llama) with structured JSON output",
+      "Per-criterion feedback and overall score returned to the professor",
+      "SQLite stores submissions and results; deployed live on Render"
+    ],
+    "challenges": "Getting consistent structured grading output from the LLM required careful prompt engineering. PDF text extraction quality also varied across different student submission formats.",
+    "learnings": "How to build reliable LLM pipelines with structured output parsing, handle PDF edge cases in PyMuPDF, and deploy Flask apps to production on Render.",
+    "futureImprovements": "Batch upload support, plagiarism detection pass, and a student-facing feedback dashboard.",
+    "githubUrl": "https://github.com/abnsrishik/assigneval",
+    "liveDemoUrl": "https://assigneval.onrender.com",
+    "category": "AI/ML",
+    "featured": true,
+    "estimatedComplexity": "High",
+    "suggestedThumbnail": "abstract-gradient",
+    "suggestedArchitectureDiagram": "PDF Upload \u2192 PyMuPDF Extraction \u2192 Groq/Llama Evaluation \u2192 SQLite \u2192 Flask UI",
+    "stars": 0,
+    "updatedAt": "2026-07-02T09:34:30Z"
+  },
+  {
+    "id": 1284954741,
+    "title": "Multi-Tool Agentic Chatbot",
+    "description": "LangGraph-powered AI agent that autonomously routes user queries across arXiv, Wikipedia, and live web search \u2014 picking the right source based on intent and synthesising a unified response.",
+    "problemStatement": "A single LLM can't access real-time data, academic papers, or encyclopedic context. Users need a system that intelligently picks the right source per query instead of forcing them to search multiple places manually.",
+    "solution": "A LangGraph state machine with three tools: arXiv (research papers), Wikipedia (factual background), and Tavily (live web). The agent reads the query, selects the best tool, retrieves results, and synthesises a coherent answer via Groq.",
+    "techStack": [
+      "Python",
+      "LangGraph",
+      "LangChain",
+      "Groq",
+      "Tavily",
+      "arXiv API"
+    ],
+    "keyFeatures": [
+      "LangGraph state machine routes queries to arXiv, Wikipedia, or Tavily based on intent",
+      "Groq (Llama) powers reasoning and response synthesis",
+      "Handles research questions, factual queries, and real-time news in one interface",
+      "Modular tool architecture \u2014 straightforward to add new data sources"
+    ],
+    "challenges": "Designing routing logic that correctly classifies queries (academic vs factual vs current events) without misrouting. Managing context window limits when combining multiple tool results.",
+    "learnings": "Hands-on understanding of LangGraph's state machine model, how to wire external APIs as LangChain tools, and the practical challenges of building reliable agentic systems.",
+    "futureImprovements": "Add a Streamlit frontend, multi-turn conversation memory, and a code execution tool.",
+    "githubUrl": "https://github.com/abnsrishik/multi-tool-agentic-chatbot",
+    "liveDemoUrl": null,
+    "category": "AI/ML",
+    "featured": true,
+    "estimatedComplexity": "High",
+    "suggestedThumbnail": "abstract-gradient",
+    "suggestedArchitectureDiagram": "User Query \u2192 LangGraph Router \u2192 [arXiv | Wikipedia | Tavily] \u2192 Groq Synthesis \u2192 Response",
+    "stars": 0,
+    "updatedAt": "2026-06-30T10:56:50Z"
+  },
+  {
+    "id": 1286200109,
+    "title": "Finpilot",
+    "description": "Finance content in your voice, every week, in 60 seconds \u2014 generates a full week of finance content tailored to the creator's niche and tone.",
+    "problemStatement": "Finance content creators struggle to consistently produce research-backed posts in their own voice. Manual research and writing takes hours per post.",
+    "solution": "Streamlit app where users define their finance niche and content style, then generate a week of tailored posts in one click. Groq researches relevant topics and writes content matched to the user's voice.",
+    "techStack": [
+      "Python",
+      "Streamlit",
+      "Groq"
+    ],
+    "keyFeatures": [
+      "Voice customisation \u2014 outputs match the creator's defined tone and niche",
+      "Full week of content generated in under 60 seconds",
+      "Finance-specific topic selection across markets, investing, and personal finance",
+      "Clean Streamlit UI usable by non-technical creators"
+    ],
+    "challenges": "Making output feel genuinely personalised rather than generic required careful prompt design and iterative testing across different finance niches.",
+    "learnings": "How to build user-facing AI products with Streamlit quickly, and how prompt structure dramatically affects output quality for content generation use cases.",
+    "futureImprovements": "Direct LinkedIn/Twitter publishing, content calendar view, and saved voice profiles per user.",
+    "githubUrl": "https://github.com/abnsrishik/finpilot",
+    "liveDemoUrl": null,
+    "category": "AI/ML",
+    "featured": true,
+    "estimatedComplexity": "Medium",
+    "suggestedThumbnail": "abstract-gradient",
+    "suggestedArchitectureDiagram": "User Inputs Niche + Voice \u2192 Groq Research + Generation \u2192 Streamlit Output",
+    "stars": 0,
+    "updatedAt": "2026-07-03T09:57:30Z"
+  },
+  {
+    "id": 1222861745,
+    "title": "Used Car Price Predictor",
+    "description": "ML regression model that predicts used car selling prices from showroom price, kilometres driven, fuel type, and seller type \u2014 trained on a real-world dataset during the ShadowFox internship.",
+    "problemStatement": "Used car buyers and sellers have no reliable way to estimate fair market value from a car's specs. Manual price research across listings is slow and inconsistent.",
+    "solution": "Trained multiple regression models on a real used car dataset using Scikit-Learn. Compared Linear Regression and Random Forest on RMSE and R\u00b2, selected the best performer, and built a prediction interface.",
+    "techStack": [
+      "Python",
+      "Scikit-Learn",
+      "Pandas",
+      "Jupyter Notebook"
+    ],
+    "keyFeatures": [
+      "Feature engineering from raw specs: showroom price, km driven, fuel type, seller type",
+      "Multiple regression models compared and evaluated on RMSE and R\u00b2",
+      "Clean Jupyter notebook walkthrough from EDA to final prediction",
+      "Completed as Task 2 of ShadowFox internship \u2014 Exceptional Performance award"
+    ],
+    "challenges": "Handling categorical features and outliers in the dataset required careful preprocessing. Model selection required systematic cross-validation to avoid overfitting.",
+    "learnings": "End-to-end ML workflow: EDA, feature engineering, model selection, and evaluation. Practical understanding of regression metrics and how preprocessing choices affect model performance.",
+    "futureImprovements": "Web interface for real-time predictions, XGBoost comparison, and feature importance visualisation.",
+    "githubUrl": "https://github.com/abnsrishik/shadowfox_2",
+    "liveDemoUrl": null,
+    "category": "AI/ML",
+    "featured": true,
+    "estimatedComplexity": "Medium",
+    "suggestedThumbnail": "abstract-gradient",
+    "suggestedArchitectureDiagram": "Dataset \u2192 EDA + Preprocessing \u2192 Feature Engineering \u2192 Model Training \u2192 Evaluation \u2192 Price Prediction",
+    "stars": 0,
+    "updatedAt": "2026-04-27T19:30:36Z"
+  },
+  {
+    "id": 1265935833,
+    "title": "Real Estate Scraper",
+    "description": "Scrapes real estate listings and auto-fills a Google Form per listing using Selenium \u2014 combines static scraping with browser automation.",
+    "problemStatement": "Manual data entry of real estate listings into tracking forms is repetitive and error-prone.",
+    "solution": "BeautifulSoup scrapes listing data; Selenium drives a browser to auto-fill and submit a Google Form for each listing found.",
+    "techStack": [
+      "Python",
+      "BeautifulSoup",
+      "Selenium"
+    ],
+    "keyFeatures": [
+      "Static HTML scraping with BeautifulSoup",
+      "Browser automation with Selenium WebDriver",
+      "Auto-submits Google Form per listing"
+    ],
+    "challenges": "Handling dynamic page elements and anti-bot measures on listing sites.",
+    "learnings": "How to combine static scraping with browser automation for end-to-end data pipelines.",
+    "futureImprovements": "Replace Google Forms with a proper database; add deduplication logic.",
+    "githubUrl": "https://github.com/abnsrishik/real-estate-scraper-python",
+    "liveDemoUrl": null,
+    "category": "Automation",
+    "featured": false,
+    "estimatedComplexity": "Medium",
+    "suggestedThumbnail": "abstract-gradient",
+    "suggestedArchitectureDiagram": "BeautifulSoup Scraper \u2192 Selenium Form Filler \u2192 Google Sheets",
+    "stars": 0,
+    "updatedAt": "2026-06-11T07:43:22Z"
+  },
+  {
+    "id": 1260108532,
+    "title": "Hacker News Alert",
+    "description": "Scrapes Hacker News for the most upvoted article daily and emails it via Gmail SMTP \u2014 BeautifulSoup scraping + email automation.",
+    "problemStatement": "Manually checking Hacker News for the best content every day is tedious.",
+    "solution": "Python script scrapes HN for the top article and sends it via Gmail SMTP on a daily schedule.",
+    "techStack": [
+      "Python",
+      "BeautifulSoup",
+      "Gmail SMTP"
+    ],
+    "keyFeatures": [
+      "Daily top article scraping from Hacker News",
+      "Automated Gmail delivery via SMTP",
+      "Schedulable via cron or GitHub Actions"
+    ],
+    "challenges": "Handling Gmail SMTP authentication securely without exposing credentials.",
+    "learnings": "Web scraping fundamentals and email automation with Python's smtplib.",
+    "futureImprovements": "Add top-N articles, multi-source aggregation, and Telegram delivery option.",
+    "githubUrl": "https://github.com/abnsrishik/hackernews-alert-python",
+    "liveDemoUrl": null,
+    "category": "Automation",
+    "featured": false,
+    "estimatedComplexity": "Low",
+    "suggestedThumbnail": "abstract-gradient",
+    "suggestedArchitectureDiagram": "BeautifulSoup \u2192 Top Article \u2192 Gmail SMTP \u2192 Inbox",
+    "stars": 0,
+    "updatedAt": "2026-06-05T07:01:16Z"
+  },
+  {
+    "id": 1257172378,
+    "title": "Workout Tracker",
+    "description": "Natural language workout logger \u2014 type your exercise in plain English, Nutritionix calculates calories, data auto-logs to Google Sheets via Sheety API.",
+    "problemStatement": "Tracking workouts requires manual data entry across multiple apps.",
+    "solution": "Type any workout in natural language; the Nutritionix NLP API parses the exercise and calculates calories burned, which are then auto-logged to Google Sheets via the Sheety API.",
+    "techStack": [
+      "Python",
+      "Nutritionix API",
+      "Sheety API",
+      "Google Sheets"
+    ],
+    "keyFeatures": [
+      "Natural language exercise input via Nutritionix NLP",
+      "Automatic calorie calculation",
+      "Auto-logs duration and calories to Google Sheets"
+    ],
+    "challenges": "Handling Nutritionix NLP edge cases for less common exercises.",
+    "learnings": "Chaining multiple external APIs and handling API authentication in Python.",
+    "futureImprovements": "Add a Telegram interface and weekly summary reports.",
+    "githubUrl": "https://github.com/abnsrishik/workout-tracker-python",
+    "liveDemoUrl": null,
+    "category": "Automation",
+    "featured": false,
+    "estimatedComplexity": "Low",
+    "suggestedThumbnail": "abstract-gradient",
+    "suggestedArchitectureDiagram": "NL Input \u2192 Nutritionix API \u2192 Sheety API \u2192 Google Sheets",
+    "stars": 0,
+    "updatedAt": "2026-06-02T12:46:19Z"
+  },
+  {
+    "id": 1255990758,
+    "title": "Stock News Alert",
+    "description": "WhatsApp stock alert \u2014 monitors daily price movement and sends top 3 news articles via Twilio when a stock moves more than 5%. Powered by Alpha Vantage + NewsAPI.",
+    "problemStatement": "Manually checking stock prices and hunting for relevant news is time-consuming for retail investors.",
+    "solution": "Python script checks Alpha Vantage for daily price change; if movement exceeds 5%, it fetches the top 3 relevant news articles from NewsAPI and delivers them via Twilio WhatsApp message.",
+    "techStack": [
+      "Python",
+      "Alpha Vantage API",
+      "NewsAPI",
+      "Twilio",
+      "GitHub Actions"
+    ],
+    "keyFeatures": [
+      "5% movement threshold triggers news delivery",
+      "Top 3 articles from NewsAPI per alert",
+      "WhatsApp delivery via Twilio",
+      "Schedulable via GitHub Actions"
+    ],
+    "challenges": "Correlating price events with relevant news and avoiding duplicate alerts.",
+    "learnings": "Multi-API orchestration and using GitHub Actions for scheduled Python scripts.",
+    "futureImprovements": "Multi-stock watchlist, configurable threshold, and Telegram option.",
+    "githubUrl": "https://github.com/abnsrishik/stock-news-alert-python",
+    "liveDemoUrl": null,
+    "category": "Automation",
+    "featured": false,
+    "estimatedComplexity": "Medium",
+    "suggestedThumbnail": "abstract-gradient",
+    "suggestedArchitectureDiagram": "Alpha Vantage \u2192 Price Check \u2192 NewsAPI \u2192 Twilio WhatsApp",
+    "stars": 0,
+    "updatedAt": "2026-06-01T11:10:31Z"
+  },
+  {
+    "id": 1255718038,
+    "title": "Rain Alert (WhatsApp)",
+    "description": "WhatsApp rain alert \u2014 checks OpenWeatherMap forecast and sends a Twilio WhatsApp message if rain is expected. Automatable via GitHub Actions.",
+    "problemStatement": "Forgetting to check the weather before leaving home leads to getting caught in the rain.",
+    "solution": "Python script checks OpenWeatherMap 12-hour forecast; if rain is predicted, sends a WhatsApp message via Twilio. Runs automatically via GitHub Actions every morning.",
+    "techStack": [
+      "Python",
+      "OpenWeatherMap API",
+      "Twilio",
+      "GitHub Actions"
+    ],
+    "keyFeatures": [
+      "12-hour rain forecast check",
+      "WhatsApp delivery via Twilio",
+      "Automated daily run via GitHub Actions"
+    ],
+    "challenges": "Parsing OpenWeatherMap's weather condition codes reliably across different precipitation types.",
+    "learnings": "Working with weather APIs and scheduling Python scripts with GitHub Actions.",
+    "futureImprovements": "Multi-city support and configurable alert threshold (e.g. heavy rain only).",
+    "githubUrl": "https://github.com/abnsrishik/rain-alert-whatsapp-python",
+    "liveDemoUrl": null,
+    "category": "Automation",
+    "featured": false,
+    "estimatedComplexity": "Low",
+    "suggestedThumbnail": "abstract-gradient",
+    "suggestedArchitectureDiagram": "OpenWeatherMap \u2192 Rain Check \u2192 Twilio WhatsApp",
+    "stars": 0,
+    "updatedAt": "2026-06-01T05:38:27Z"
+  },
+  {
+    "id": 1222870098,
+    "title": "ShadowFox Internship (Combined)",
+    "description": "All three ShadowFox internship tasks in one repository: CIFAR-10 image classifier (TF/Keras), used car price predictor (Scikit-Learn), and an NLP project.",
+    "problemStatement": "Intern task deliverables spread across three repos needed a single shareable link.",
+    "solution": "Combined repository linking all three ShadowFox tasks for easy sharing.",
+    "techStack": [
+      "Python",
+      "TensorFlow",
+      "Scikit-Learn",
+      "Jupyter Notebook"
+    ],
+    "keyFeatures": [
+      "Task 1: CIFAR-10 image classification with TF/Keras",
+      "Task 2: Used car price prediction with Scikit-Learn",
+      "Task 3: NLP project"
+    ],
+    "challenges": "Organising three distinct ML tasks under one coherent repo structure.",
+    "learnings": "End-to-end ML across CV, regression, and NLP in a single internship.",
+    "futureImprovements": "Add inference notebooks and web demos for each task.",
+    "githubUrl": "https://github.com/abnsrishik/shadowfox",
+    "liveDemoUrl": null,
+    "category": "AI/ML",
+    "featured": false,
+    "estimatedComplexity": "Medium",
+    "suggestedThumbnail": "abstract-gradient",
+    "suggestedArchitectureDiagram": "Task 1: TF/Keras \u2192 Task 2: Sklearn \u2192 Task 3: NLP",
+    "stars": 0,
+    "updatedAt": "2026-04-27T19:41:29Z"
+  },
+  {
+    "id": 1222857617,
+    "title": "ShadowFox Task 3 \u2014 NLP",
+    "description": "NLP and Machine Learning project \u2014 Task 3 of the ShadowFox AI/ML internship.",
+    "problemStatement": "Required NLP task as part of a structured ML internship program.",
+    "solution": "Jupyter notebook implementing NLP techniques as specified in the ShadowFox Task 3 brief.",
+    "techStack": [
+      "Python",
+      "Jupyter Notebook",
+      "Scikit-Learn"
+    ],
+    "keyFeatures": [
+      "Text preprocessing and feature extraction",
+      "NLP classification pipeline",
+      "Part of ShadowFox Exceptional Performance internship"
+    ],
+    "challenges": "Applying NLP techniques to real text data within internship constraints.",
+    "learnings": "Practical NLP fundamentals: tokenisation, vectorisation, and text classification.",
+    "futureImprovements": "Upgrade to transformer-based embeddings with HuggingFace.",
+    "githubUrl": "https://github.com/abnsrishik/shadowfox_3",
+    "liveDemoUrl": null,
+    "category": "AI/ML",
+    "featured": false,
+    "estimatedComplexity": "Medium",
+    "suggestedThumbnail": "abstract-gradient",
+    "suggestedArchitectureDiagram": "Raw Text \u2192 Preprocessing \u2192 Vectorisation \u2192 Classifier \u2192 Prediction",
+    "stars": 0,
+    "updatedAt": "2026-04-27T19:26:43Z"
+  },
+  {
+    "id": 1222852530,
+    "title": "ShadowFox Task 1 \u2014 Image Classifier",
+    "description": "CIFAR-10 image classification with TensorFlow/Keras \u2014 beginner CNN trained to recognise 10 object categories. Task 1 of the ShadowFox internship.",
+    "problemStatement": "Entry-level image classification task requiring a working CNN on a standard benchmark dataset.",
+    "solution": "CNN trained on CIFAR-10 using TensorFlow/Keras. Data augmentation applied to improve generalisation.",
+    "techStack": [
+      "Python",
+      "TensorFlow",
+      "Keras"
+    ],
+    "keyFeatures": [
+      "CNN architecture trained on CIFAR-10 (10 classes)",
+      "Data augmentation for improved accuracy",
+      "Part of ShadowFox Exceptional Performance internship"
+    ],
+    "challenges": "Balancing model complexity with training time on available hardware.",
+    "learnings": "CNN architecture fundamentals, data augmentation, and TensorFlow/Keras training pipeline.",
+    "futureImprovements": "Try transfer learning with ResNet or MobileNet for significantly higher accuracy.",
+    "githubUrl": "https://github.com/abnsrishik/shadowfox_1",
+    "liveDemoUrl": null,
+    "category": "AI/ML",
+    "featured": false,
+    "estimatedComplexity": "Medium",
+    "suggestedThumbnail": "abstract-gradient",
+    "suggestedArchitectureDiagram": "CIFAR-10 Dataset \u2192 Data Augmentation \u2192 CNN \u2192 Training \u2192 Evaluation",
+    "stars": 0,
+    "updatedAt": "2026-04-27T19:21:26Z"
+  },
+  {
+    "id": 1253089564,
+    "title": "Flashcard App",
+    "description": "General-purpose flashcard app built with Python and Tkinter \u2014 load any two-column CSV and start learning. Tracks progress automatically.",
+    "problemStatement": "Needed a simple, flexible flashcard tool that works with any subject.",
+    "solution": "Tkinter app loads any two-column CSV as a deck and flips cards on click. Pandas tracks which cards still need review.",
+    "techStack": [
+      "Python",
+      "Tkinter",
+      "Pandas"
+    ],
+    "keyFeatures": [
+      "Load any CSV as a flashcard deck",
+      "Automatic progress tracking",
+      "Flip animation on card reveal"
+    ],
+    "challenges": "Tracking per-session progress without a database.",
+    "learnings": "GUI programming with Tkinter and using Pandas for lightweight data management.",
+    "futureImprovements": "Spaced repetition algorithm (SM-2) and multi-deck support.",
+    "githubUrl": "https://github.com/abnsrishik/flashcard-app-python",
+    "liveDemoUrl": null,
+    "category": "Python",
+    "featured": false,
+    "estimatedComplexity": "Medium",
+    "suggestedThumbnail": "abstract-gradient",
+    "suggestedArchitectureDiagram": "CSV \u2192 Pandas \u2192 Tkinter UI",
+    "stars": 0,
+    "updatedAt": "2026-05-29T06:56:05Z"
+  },
+  {
+    "id": 1253101050,
+    "title": "Pomodoro Timer",
+    "description": "Desktop Pomodoro timer built with Python and Tkinter \u2014 automatic work/break cycles, session tracking with tick marks, colour-coded labels.",
+    "problemStatement": "Needed a simple focused-work timer with automatic break scheduling.",
+    "solution": "Tkinter GUI timer with configurable work/break intervals, visual tick tracking, and colour-coded session labels.",
+    "techStack": [
+      "Python",
+      "Tkinter"
+    ],
+    "keyFeatures": [
+      "Auto work/short break/long break cycle",
+      "Session tracking with tick marks",
+      "Colour-coded labels per phase"
+    ],
+    "challenges": "Managing the countdown timer without blocking the Tkinter main thread.",
+    "learnings": "Tkinter event loop management and GUI state machines.",
+    "futureImprovements": "System notifications, custom interval settings, and usage statistics.",
+    "githubUrl": "https://github.com/abnsrishik/pomodoro-timer-python",
+    "liveDemoUrl": null,
+    "category": "Python",
+    "featured": false,
+    "estimatedComplexity": "Medium",
+    "suggestedThumbnail": "abstract-gradient",
+    "suggestedArchitectureDiagram": "Tkinter Timer \u2192 Work/Break State Machine \u2192 UI Update",
+    "stars": 0,
+    "updatedAt": "2026-05-29T06:44:00Z"
+  },
+  {
+    "id": 1253096792,
+    "title": "Password Manager",
+    "description": "Desktop password manager built with Python and Tkinter \u2014 generate strong passwords, save credentials per site, search instantly, stored locally in JSON.",
+    "problemStatement": "Needed a simple local password store without relying on a third-party app.",
+    "solution": "Tkinter app generates strong passwords, saves site/username/password triples to JSON, and retrieves them instantly via site search.",
+    "techStack": [
+      "Python",
+      "Tkinter"
+    ],
+    "keyFeatures": [
+      "Strong password generator",
+      "Site-based credential lookup",
+      "Local JSON storage",
+      "Clipboard copy via pyperclip"
+    ],
+    "challenges": "JSON file read/write concurrency on rapid saves.",
+    "learnings": "Secure local data storage and clipboard integration in Python desktop apps.",
+    "futureImprovements": "Encrypt the JSON store with Fernet and add a master password lock.",
+    "githubUrl": "https://github.com/abnsrishik/password-manager-python",
+    "liveDemoUrl": null,
+    "category": "Python",
+    "featured": false,
+    "estimatedComplexity": "Medium",
+    "suggestedThumbnail": "abstract-gradient",
+    "suggestedArchitectureDiagram": "Tkinter UI \u2192 Password Generator \u2192 JSON Store",
+    "stars": 0,
+    "updatedAt": "2026-05-29T06:40:40Z"
+  },
+  {
+    "id": 1255154942,
+    "title": "Quizzler App",
+    "description": "True/False quiz app built with Python and Tkinter \u2014 fetches live questions from Open Trivia DB, instant colour feedback, score tracking.",
+    "problemStatement": "Wanted a replayable quiz app with fresh questions every session.",
+    "solution": "Tkinter GUI app that fetches questions from the Open Trivia DB API, presents them one by one with True/False buttons, and gives instant colour feedback.",
+    "techStack": [
+      "Python",
+      "Tkinter"
+    ],
+    "keyFeatures": [
+      "Live questions from Open Trivia DB API",
+      "Instant correct/incorrect colour feedback",
+      "Running score tracker"
+    ],
+    "challenges": "Decoding HTML entities in API question strings cleanly.",
+    "learnings": "REST API consumption in Python and real-time UI state updates in Tkinter.",
+    "futureImprovements": "Category selection, difficulty settings, and leaderboard.",
+    "githubUrl": "https://github.com/abnsrishik/quizzler-app-python",
+    "liveDemoUrl": null,
+    "category": "Python",
+    "featured": false,
+    "estimatedComplexity": "Medium",
+    "suggestedThumbnail": "abstract-gradient",
+    "suggestedArchitectureDiagram": "Open Trivia DB API \u2192 Question Model \u2192 Tkinter UI",
+    "stars": 0,
+    "updatedAt": "2026-05-31T13:49:26Z"
+  },
+  {
+    "id": 1249081091,
+    "title": "Pong Game",
+    "description": "Two-player Pong in Python \u2014 OOP design with accelerating ball, collision detection, and live scoring.",
+    "problemStatement": "Classic Pong implementation to practise OOP and game loop design in Python.",
+    "solution": "Turtle graphics game with Paddle, Ball, and Scoreboard classes. Ball accelerates over time; collision resets on miss.",
+    "techStack": [
+      "Python",
+      "Turtle"
+    ],
+    "keyFeatures": [
+      "Two-player local gameplay",
+      "Accelerating ball physics",
+      "OOP class design (Paddle, Ball, Scoreboard)"
+    ],
+    "challenges": "Smooth collision detection with Turtle's limited graphics primitives.",
+    "learnings": "Game loop design, OOP decomposition, and collision logic in Python.",
+    "futureImprovements": "AI opponent mode and high score persistence.",
+    "githubUrl": "https://github.com/abnsrishik/pong-game-python",
+    "liveDemoUrl": null,
+    "category": "Python",
+    "featured": false,
+    "estimatedComplexity": "Medium",
+    "suggestedThumbnail": "abstract-gradient",
+    "suggestedArchitectureDiagram": "Game Loop \u2192 Paddle/Ball/Scoreboard Classes \u2192 Turtle Renderer",
+    "stars": 0,
+    "updatedAt": "2026-05-28T17:32:34Z"
+  },
+  {
+    "id": 1249048421,
+    "title": "Turtle Crossing Game",
+    "description": "Frogger-inspired arcade game in Python \u2014 OOP architecture with Player, CarManager, and Scoreboard classes.",
+    "problemStatement": "Frogger clone to practice OOP patterns and object interaction in Python.",
+    "solution": "Turtle game where the player crosses lanes of moving cars. Difficulty increases each level. OOP design separates player, cars, and scoring.",
+    "techStack": [
+      "Python",
+      "Turtle"
+    ],
+    "keyFeatures": [
+      "Increasing difficulty per level",
+      "OOP class design (Player, CarManager, Scoreboard)",
+      "Collision detection"
+    ],
+    "challenges": "Managing multiple car objects at different speeds without performance drop.",
+    "learnings": "Managing multiple game objects and increasing game difficulty dynamically.",
+    "futureImprovements": "Add animated sprites and a level select screen.",
+    "githubUrl": "https://github.com/abnsrishik/turtle-crossing-game",
+    "liveDemoUrl": null,
+    "category": "Python",
+    "featured": false,
+    "estimatedComplexity": "Medium",
+    "suggestedThumbnail": "abstract-gradient",
+    "suggestedArchitectureDiagram": "Game Loop \u2192 Player + CarManager + Scoreboard \u2192 Turtle Renderer",
+    "stars": 0,
+    "updatedAt": "2026-05-25T10:30:11Z"
+  },
+  {
+    "id": 1161344812,
+    "title": "Snake Game",
+    "description": "Classic Snake in Python \u2014 OOP design, persistent high score via file I/O, reset-on-collision.",
+    "problemStatement": "Snake implementation to practise OOP, persistent storage, and game loop design.",
+    "solution": "Turtle-based Snake game with Snake, Food, and Scoreboard classes. High score saved to a text file between sessions.",
+    "techStack": [
+      "Python",
+      "Turtle"
+    ],
+    "keyFeatures": [
+      "Persistent high score via file I/O",
+      "OOP class design (Snake, Food, Scoreboard)",
+      "Reset-on-collision mechanic"
+    ],
+    "challenges": "Persisting high score across sessions without a database.",
+    "learnings": "File I/O for lightweight persistence and OOP game architecture.",
+    "futureImprovements": "Tkinter UI upgrade and online leaderboard.",
+    "githubUrl": "https://github.com/abnsrishik/snake-game-python",
+    "liveDemoUrl": null,
+    "category": "Python",
+    "featured": false,
+    "estimatedComplexity": "Medium",
+    "suggestedThumbnail": "abstract-gradient",
+    "suggestedArchitectureDiagram": "Game Loop \u2192 Snake + Food + Scoreboard Classes \u2192 File I/O",
+    "stars": 0,
+    "updatedAt": "2026-07-02T05:26:12Z"
+  },
+  {
+    "id": 1158299881,
+    "title": "Hangman",
+    "description": "Modular Python Hangman implementation \u2014 clean class design, word list, and ASCII art display.",
+    "problemStatement": "Hangman implementation to practise modular Python and string manipulation.",
+    "solution": "Command-line Hangman with separated word list, display logic, and game state tracking.",
+    "techStack": [
+      "Python"
+    ],
+    "keyFeatures": [
+      "Modular class design",
+      "ASCII art gallows display",
+      "Configurable word list"
+    ],
+    "challenges": "Tracking guessed letters and updating display state cleanly.",
+    "learnings": "String manipulation and modular Python design patterns.",
+    "futureImprovements": "Tkinter GUI and difficulty levels.",
+    "githubUrl": "https://github.com/abnsrishik/hangman-game-python",
+    "liveDemoUrl": null,
+    "category": "Python",
+    "featured": false,
+    "estimatedComplexity": "Low",
+    "suggestedThumbnail": "abstract-gradient",
+    "suggestedArchitectureDiagram": "Word List \u2192 Game State \u2192 ASCII Display",
+    "stars": 0,
+    "updatedAt": "2026-07-02T05:26:11Z"
+  },
+  {
+    "id": 1158308794,
+    "title": "Number Guessing Game",
+    "description": "Command-line number guessing game with difficulty levels and attempt tracking.",
+    "problemStatement": "Beginner Python project to practise conditionals, loops, and user input.",
+    "solution": "Command-line game where the player guesses a random number within a set range, with difficulty modes affecting the attempt limit.",
+    "techStack": [
+      "Python"
+    ],
+    "keyFeatures": [
+      "Easy/Hard difficulty modes",
+      "Attempt tracking",
+      "Random number generation"
+    ],
+    "challenges": "Clean input validation and difficulty scaling.",
+    "learnings": "Control flow, random module, and user input handling in Python.",
+    "futureImprovements": "Score leaderboard and adaptive difficulty.",
+    "githubUrl": "https://github.com/abnsrishik/number-guessing-game-python",
+    "liveDemoUrl": null,
+    "category": "Python",
+    "featured": false,
+    "estimatedComplexity": "Low",
+    "suggestedThumbnail": "abstract-gradient",
+    "suggestedArchitectureDiagram": "Random Number \u2192 User Guess Loop \u2192 Win/Lose Check",
+    "stars": 0,
+    "updatedAt": "2026-02-15T06:13:31Z"
+  },
+  {
+    "id": 1158306601,
+    "title": "Calculator",
+    "description": "Command-line calculator with chained operations \u2014 supports +, -, *, / and continues from the previous result.",
+    "problemStatement": "Beginner Python project to practise functions, loops, and recursion.",
+    "solution": "Command-line calculator that chains operations, allowing the user to continue calculating from the previous result.",
+    "techStack": [
+      "Python"
+    ],
+    "keyFeatures": [
+      "Chained operations from previous result",
+      "All four arithmetic operations",
+      "Clean logo display"
+    ],
+    "challenges": "Clean recursive chaining without deep call stack growth.",
+    "learnings": "Python functions, recursion, and simple CLI UX patterns.",
+    "futureImprovements": "Expression parser that handles full equations like '3 + 5 * 2'.",
+    "githubUrl": "https://github.com/abnsrishik/calculator---python",
+    "liveDemoUrl": null,
+    "category": "Python",
+    "featured": false,
+    "estimatedComplexity": "Low",
+    "suggestedThumbnail": "abstract-gradient",
+    "suggestedArchitectureDiagram": "User Input \u2192 Operator Dispatch \u2192 Result \u2192 Chain Option",
+    "stars": 0,
+    "updatedAt": "2026-02-15T06:08:39Z"
+  },
+  {
+    "id": 1146816951,
+    "title": "Strong Password Generator",
+    "description": "Command-line password generator that creates cryptographically random passwords from user-specified length and character mix.",
+    "problemStatement": "Needed a quick tool to generate strong passwords on demand from the terminal.",
+    "solution": "Python script using the secrets module to generate passwords with configurable character sets (letters, digits, symbols) at any length.",
+    "techStack": [
+      "Python"
+    ],
+    "keyFeatures": [
+      "Cryptographically random via secrets module",
+      "Configurable length and character sets",
+      "Instant clipboard output"
+    ],
+    "challenges": "Ensuring true randomness and avoiding predictable character patterns.",
+    "learnings": "Python's secrets module vs random for security-relevant generation.",
+    "futureImprovements": "Passphrase mode (word-based) and password strength scoring.",
+    "githubUrl": "https://github.com/abnsrishik/strong_password_generator_python",
+    "liveDemoUrl": null,
+    "category": "Python",
+    "featured": false,
+    "estimatedComplexity": "Low",
+    "suggestedThumbnail": "abstract-gradient",
+    "suggestedArchitectureDiagram": "User Config \u2192 secrets.choice \u2192 Password Output",
+    "stars": 0,
+    "updatedAt": "2026-02-01T04:41:46Z"
+  },
+  {
+    "id": 1146812355,
+    "title": "Rock Paper Scissors",
+    "description": "Text-based Rock\u2013Paper\u2013Scissors against a computer opponent with ASCII art and score tracking.",
+    "problemStatement": "Beginner Python project to practise conditionals and random selection.",
+    "solution": "CLI game with ASCII art for each choice, computer random selection, and a running score.",
+    "techStack": [
+      "Python"
+    ],
+    "keyFeatures": [
+      "ASCII art display per choice",
+      "Computer random opponent",
+      "Running score tracker"
+    ],
+    "challenges": "Clean ASCII display alignment across different terminals.",
+    "learnings": "Conditionals, random module, and basic game loop design.",
+    "futureImprovements": "Best-of-N mode and Rock Paper Scissors Lizard Spock variant.",
+    "githubUrl": "https://github.com/abnsrishik/rock-paper-scissors-python",
+    "liveDemoUrl": null,
+    "category": "Python",
+    "featured": false,
+    "estimatedComplexity": "Low",
+    "suggestedThumbnail": "abstract-gradient",
+    "suggestedArchitectureDiagram": "User Choice \u2192 Computer Random \u2192 Result Logic \u2192 Score Update",
+    "stars": 0,
+    "updatedAt": "2026-01-31T18:09:39Z"
+  },
+  {
+    "id": 1158303147,
+    "title": "Caesar Cipher",
+    "description": "Command-line Caesar Cipher \u2014 encode and decode text with a configurable shift, including wrap-around for non-alphabet characters.",
+    "problemStatement": "Beginner cryptography project to practise string manipulation and modular arithmetic.",
+    "solution": "Python CLI tool that encodes and decodes text using a shift-based Caesar Cipher, preserving spaces and symbols.",
+    "techStack": [
+      "Python"
+    ],
+    "keyFeatures": [
+      "Encode and decode modes",
+      "Configurable shift value",
+      "Handles wrap-around and non-alpha characters"
+    ],
+    "challenges": "Correctly handling uppercase/lowercase and non-alphabet characters without corrupting them.",
+    "learnings": "Modular arithmetic and character manipulation with Python's ord/chr functions.",
+    "futureImprovements": "Brute-force decryption mode and Vigen\u00e8re cipher extension.",
+    "githubUrl": "https://github.com/abnsrishik/caesar-cipher-python",
+    "liveDemoUrl": null,
+    "category": "Python",
+    "featured": false,
+    "estimatedComplexity": "Low",
+    "suggestedThumbnail": "abstract-gradient",
+    "suggestedArchitectureDiagram": "Input Text + Shift \u2192 Encode/Decode Logic \u2192 Output",
+    "stars": 1,
+    "updatedAt": "2026-02-19T02:11:19Z"
+  },
+  {
+    "id": 1145234086,
+    "title": "Treasure Island",
+    "description": "Text-based interactive adventure game built in Python \u2014 branching story with multiple endings.",
+    "problemStatement": "First Python game project to practise conditionals and branching logic.",
+    "solution": "Command-line adventure where player choices branch through a story tree with multiple outcomes.",
+    "techStack": [
+      "Python"
+    ],
+    "keyFeatures": [
+      "Branching narrative with multiple endings",
+      "Conditional logic decision tree",
+      "Beginner-friendly codebase"
+    ],
+    "challenges": "Structuring multiple story branches cleanly without spaghetti conditionals.",
+    "learnings": "Control flow, nested conditionals, and basic narrative game design.",
+    "futureImprovements": "Expand story tree and add save/load functionality.",
+    "githubUrl": "https://github.com/abnsrishik/treasure-island-decision-game",
+    "liveDemoUrl": null,
+    "category": "Python",
+    "featured": false,
+    "estimatedComplexity": "Low",
+    "suggestedThumbnail": "abstract-gradient",
+    "suggestedArchitectureDiagram": "User Choice \u2192 Branch Logic \u2192 Story Node \u2192 Outcome",
+    "stars": 0,
+    "updatedAt": "2026-02-22T05:23:12Z"
+  },
+  {
+    "id": 1318455906,
+    "title": "Portfolio",
+    "description": "This portfolio \u2014 built with Next.js 16, React 19, Tailwind CSS, Framer Motion, and Three.js.",
+    "problemStatement": "Needed a portfolio that reflects actual technical ability, not just a template.",
+    "solution": "Custom Next.js portfolio with 3D particle hero (Three.js/R3F), scroll-driven animations (Framer Motion), and clean shadcn/ui components. Deployed on Vercel.",
+    "techStack": [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Three.js"
+    ],
+    "keyFeatures": [
+      "3D particle field hero scene with R3F",
+      "Scroll-driven animations throughout",
+      "shadcn/ui component system",
+      "Responsive across all breakpoints"
+    ],
+    "challenges": "Keeping the Three.js scene performant on mobile and integrating dynamic imports correctly for SSR.",
+    "learnings": "Next.js App Router patterns, R3F setup in SSR environments, and scroll-linked animation with Framer Motion's useScroll.",
+    "futureImprovements": "Add blog/writing section and project detail pages.",
+    "githubUrl": "https://github.com/abnsrishik/portfolio",
+    "liveDemoUrl": null,
+    "category": "Web Dev",
+    "featured": false,
+    "estimatedComplexity": "High",
+    "suggestedThumbnail": "abstract-gradient",
+    "suggestedArchitectureDiagram": "Next.js App Router \u2192 R3F Hero \u2192 Framer Motion Sections \u2192 Vercel Deployment",
+    "stars": 0,
+    "updatedAt": "2026-07-31T14:51:48Z"
+  },
+  {
+    "id": 996321711,
+    "title": "Tic Tac Toe",
+    "description": "Two-player Tic Tac Toe in Python with win detection and draw handling.",
+    "problemStatement": "Beginner Python project to practise 2D lists and game state logic.",
+    "solution": "Command-line Tic Tac Toe with a 3\u00d73 board, alternating turns, win detection, and draw handling.",
+    "techStack": [
+      "Python"
+    ],
+    "keyFeatures": [
+      "3\u00d73 board with alternating turns",
+      "Win and draw detection",
+      "Board display after each move"
+    ],
+    "challenges": "Clean win detection across rows, columns, and diagonals.",
+    "learnings": "2D list manipulation and game state management in Python.",
+    "futureImprovements": "Minimax AI opponent.",
+    "githubUrl": "https://github.com/abnsrishik/tic-tac-toe-python",
+    "liveDemoUrl": null,
+    "category": "Python",
+    "featured": false,
+    "estimatedComplexity": "Low",
+    "suggestedThumbnail": "abstract-gradient",
+    "suggestedArchitectureDiagram": "Board State \u2192 Win Check \u2192 Turn Swap \u2192 Display",
+    "stars": 0,
+    "updatedAt": "2026-07-02T05:26:10Z"
+  }
+]

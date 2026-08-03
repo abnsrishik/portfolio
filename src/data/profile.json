@@ -1,0 +1,81 @@
+{
+  "name": "A.B.N.S. Rishik",
+  "role": "B.Tech AI Student \u00b7 Builder of Agentic Systems & Automation Tools",
+  "avatarUrl": "https://github.com/abnsrishik.png",
+  "aboutMe": "I'm a second-year B.Tech AI student at SRM Institute, Chennai, shipping production-grade AI tools while still in college. I build agentic AI systems with LangChain/LangGraph, automation pipelines with n8n and Groq, and full-stack apps with Flask and FastAPI. My work lives at the intersection of practical AI application and real deployment \u2014 not just notebooks, but software that runs.",
+  "careerObjective": "To build AI tools that work in the real world \u2014 not toy demos, but deployed software that solves actual problems. Actively seeking internships and collaborations where I can ship meaningful work and grow fast.",
+  "professionalSummary": "B.Tech AI student with hands-on experience shipping agentic AI tools, automation pipelines, and full-stack applications. Built and deployed projects using LangChain, LangGraph, Groq, Flask, FastAPI, and n8n. NPTEL Elite+ certified (top 2% of 16,000+ participants), AI Hackathon Runner-Up, ShadowFox Exceptional Performance awardee.",
+  "personalStory": "I got into AI because I wanted to build things that actually worked. Started with Python fundamentals, shipped 16+ projects ranging from games to real deployed tools, then pivoted to agentic AI and automation. Now I'm focused on systems that can reason, route, and act across multiple tools \u2014 and I learn something new with every project I ship.",
+  "experience": [
+    {
+      "role": "AI/ML Intern",
+      "company": "ShadowFox",
+      "duration": "2025",
+      "description": "Completed three-stage ML internship. Built CIFAR-10 image classifier with TensorFlow/Keras, a used car price prediction model with Scikit-Learn, and an NLP project. Awarded Exceptional Performance rating."
+    }
+  ],
+  "achievements": [
+    {
+      "title": "NPTEL Elite+ Certification",
+      "body": "IIT Madras \u2014 Python for Data Science",
+      "detail": "Top 2% of 16,000+ participants"
+    },
+    {
+      "title": "AI Hackathon Runner-Up",
+      "body": "Reliability Analytics Dashboard",
+      "detail": "Competed and placed second in an AI/ML hackathon"
+    },
+    {
+      "title": "ISRO BAH H2S Participant",
+      "body": "Bharatiya Antariksh Hackathon 2026",
+      "detail": "Led TerraGraph AI \u2014 occlusion-robust road extraction and graph-theoretic criticality analysis for urban mobility"
+    },
+    {
+      "title": "ShadowFox Exceptional Performance",
+      "body": "AI/ML Internship",
+      "detail": "Rated Exceptional Performance across all three internship stages"
+    }
+  ],
+  "socials": {
+    "github": "https://github.com/abnsrishik",
+    "linkedin": "https://linkedin.com/in/abnsrishik",
+    "email": "rishikcr72401@gmail.com"
+  },
+  "skills": {
+    "languages": [
+      "Python",
+      "TypeScript",
+      "JavaScript"
+    ],
+    "ai": [
+      "LangChain",
+      "LangGraph",
+      "Groq",
+      "Scikit-Learn",
+      "TensorFlow",
+      "NLP",
+      "LLMs"
+    ],
+    "frontend": [
+      "React",
+      "Next.js",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Streamlit"
+    ],
+    "backend": [
+      "Flask",
+      "FastAPI",
+      "SQLite",
+      "n8n"
+    ],
+    "tools": [
+      "Git",
+      "PyMuPDF",
+      "BeautifulSoup",
+      "Selenium",
+      "Pandas",
+      "Telegram Bot API"
+    ]
+  }
+}
